@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Manish! 🎂✨</title>
+    <!-- Google Fonts for Modern and Elegant Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background Canvas for Particles and Fireworks -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Music Player Audio Source (Copyright-free instrumental upbeat birthday celebration theme) -->
+    <audio id="birthday-music" loop>
+        <source src="https://assets.codepen.io/4358584/Anitek_-_01_-_Kisses_Instrumental.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FLOATING MUSIC TOGGLE -->
+    <button class="music-toggle" id="music-btn" aria-label="Toggle Music">
+        <i class="fa-solid fa-music"></i>
+    </button>
+
+    <!-- SCREEN 1: THE GIFT BOX & ENVELOPE INTRO -->
+    <div class="intro-overlay" id="intro-screen">
+        <div class="intro-container">
+            <h1 class="intro-heading">Hey Manish, someone sent you a surprise... 🎁</h1>
+            
+            <!-- Floating Interactive Envelope -->
+            <div class="envelope-wrapper" id="envelope">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-preview">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <span class="preview-text">Click to Open!</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="click-instruction">Click the envelope to unlock details</p>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: MAIN BOARD (SHOWN AFTER ENVELOPE IS OPENED) -->
+    <div class="main-dashboard hidden" id="main-dashboard">
+        <!-- Floating Celebratory Elements -->
+        <div class="decorations">
+            <div class="balloon-item">🎈</div>
+            <div class="balloon-item">🎈</div>
+            <div class="confetti-streamer">🎉</div>
+            <div class="confetti-streamer">✨</div>
+        </div>
+
+        <header class="header">
+            <div class="badge">July 15, 2026 ✦ Special Day</div>
+            <h1 class="main-title">Happy Birthday, <span class="glowing-name">Manish</span>!</h1>
+            <p class="subtitle font-playfair">Cheers to an absolute legend, a brother, and an unforgettable friend.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Panel: 3D Photo Card -->
+            <div class="card-column photo-column">
+                <div class="glass-card photo-card" id="interactive-photo-card">
+                    <div class="photo-glow-border"></div>
+                    <div class="photo-container">
+                        <img src="manish.jpg" alt="Manish and Friend" class="birthday-photo">
+                    </div>
+                    <div class="photo-footer">
+                        <span class="photo-tag">⚡ Brothers For Life</span>
+                        <div class="polaroid-caption font-caveat">Moments pass, but brothers stay forever!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Heartfelt Wishing Message Card -->
+            <div class="card-column message-column">
+                <div class="glass-card letter-card">
+                    <div class="card-decor">✦</div>
+                    <h2 class="section-title"><i class="fa-solid fa-heart red-heart"></i> Ek Baat Bolu Bhai...</h2>
+                    
+                    <div class="wishing-letter">
+                        <p class="lead-quote font-playfair">“</p>
+                        <p class="letter-content font-caveat" id="typing-letter">
+                            Bhai tune hamesha mera sath dia har halat me or bura bhi nahi manta hai jab bhi me tuje ek hi baat kar kar ke bore kar deta hu or kabhi boora bhi nahi manta hai. Happy birthday bhai, apn log friends kam bhai jese jyada lagte hai! ❤️
+                        </p>
+                        <p class="end-quote font-playfair">”</p>
+                    </div>
+
+                    <div class="signature">
+                        <span class="from-tag">— Tera Bhai 🤝</span>
+                    </div>
+
+                    <!-- Inner Card Interactive Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-badge">
+                            <span class="stat-icon">💪</span>
+                            <span class="stat-label">Always Supportive</span>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-icon">🧘‍♂️</span>
+                            <span class="stat-label">Zero Attitude</span>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-icon">🔥</span>
+                            <span class="stat-label">More Than Friends</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Interactive Emoji Emitters & Sparkles -->
+        <section class="interactive-panel">
+            <h3 class="panel-heading font-playfair">Send a Birthday Vibe!</h3>
+            <p class="panel-instructions">Tap these buttons to blast confetti, emojis, and congratulations on screen!</p>
+            
+            <div class="reaction-buttons">
+                <button class="reaction-btn" data-emoji="🍻">
+                    <span class="btn-emoji">🍻</span> Cheers
+                </button>
+                <button class="reaction-btn" data-emoji="👊">
+                    <span class="btn-emoji">👊</span> Bhai
+                </button>
+                <button class="reaction-btn" data-emoji="🎂">
+                    <span class="btn-emoji">🎂</span> Cake
+                </button>
+                <button class="reaction-btn" data-emoji="💖">
+                    <span class="btn-emoji">💖</span> Love
+                </button>
+                <button class="reaction-btn" data-emoji="🎉">
+                    <span class="btn-emoji">🎉</span> Blast
+                </button>
+                <button class="reaction-btn" data-emoji="🌟">
+                    <span class="btn-emoji">🌟</span> Star
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>Made with 💖 for Manish | Happy Birthday Bro!</p>
+        </footer>
+    </div>
+
+    <!-- JS Files -->
+    <script src="index.js"></script>
+</body>
+</html>
